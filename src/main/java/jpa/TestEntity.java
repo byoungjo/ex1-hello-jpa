@@ -27,4 +27,25 @@ public class TestEntity {
         this.name = name;
         this.age = age;
     }
+
+    public void changeName(String name) {
+        this.name = name;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    @Override
+    public String toString() {
+        return "TestEntity{id=" + id + ", name='" + name + "', age=" + age + "}";
+    }
 }
