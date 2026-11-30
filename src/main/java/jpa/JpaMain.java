@@ -14,9 +14,9 @@ public class JpaMain {
         EntityTransaction transaction = em.getTransaction();
 
         try {
-//            transaction.begin();
-//            em.persist(new TestEntity("홍길동", 20));
-//            transaction.commit();
+            transaction.begin();
+            em.persist(new TestEntity("홍길동", 20));
+            transaction.commit();
 
             transaction.begin();
             TestEntity target = em.find(TestEntity.class, 2L);
@@ -26,7 +26,7 @@ public class JpaMain {
             transaction.commit();
 
             List<TestEntity> result = em.createQuery("select t from TestEntity t", TestEntity.class)
-                    .setFirstResult(2)
+                    .setFirstResult(1)
                     .setMaxResults(5)
                     .getResultList();
             for (TestEntity t : result) {
